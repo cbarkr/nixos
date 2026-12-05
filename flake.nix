@@ -1,0 +1,40 @@
+{
+  description = "My NixOS config";
+
+  inputs = {
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    inputs@{
+      nixpkgs,
+      nur,
+      home-manager,
+      ...
+    }:
+    {
+      nixosConfigurations = {
+        brick = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+
+          modules = [
+            ./hosts/brick
+
+            home-manager.nixosModules.home-manager
+
+            { nixpkgs.overlays = [ nur.overlays.default ]; }
+          ];
+        };
+      };
+    };
+}

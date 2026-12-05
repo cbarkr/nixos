@@ -1,0 +1,68 @@
+{ pkgs, ... }:
+
+{
+  programs = {
+    bash.enable = true;
+    zsh.enable = true;
+
+    vscodium = {
+      enable = true;
+      mutableExtensionsDir = false;
+
+      profiles.default = {
+        extensions = with pkgs.vscode-extensions; [
+          github.vscode-pull-request-github
+          jdinhlife.gruvbox
+          jnoortheen.nix-ide
+          ms-python.python
+          oderwat.indent-rainbow
+          vue.volar
+          waderyan.gitblame
+        ];
+
+        userSettings = {
+          "editor.fontFamily" = "'JetBrainsMono Nerd Font'";
+          "editor.fontSize" = 14;
+          "git.confirmSync" = false;
+          "gitblame.ignoreWhitespace" = true;
+          "gitblame.inlineMessageEnabled" = true;
+          "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
+          "workbench.colorTheme" = "Gruvbox Dark Hard";
+        };
+      };
+    };
+
+    git = {
+      enable = true;
+
+      settings = {
+        user = {
+          name = "cbarkr";
+          email = "cbarkr@gmail.com";
+        };
+
+        init = {
+          defaultBranch = "main";
+        };
+
+        pull = {
+          rebase = true;
+        };
+
+        push = {
+          autoSetupRemote = true;
+        };
+      };
+    };
+
+    gh = {
+      enable = true;
+      gitCredentialHelper.enable = true;
+    };
+
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+  };
+}
