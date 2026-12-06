@@ -4,7 +4,6 @@
   imports = [
     ./audio
     ./boot
-    ./browser
     ./compat
     ./env
     ./gui

@@ -2,10 +2,10 @@
 
 ## TODO ##
 
-- [ ] Fix broken Firefox/Librewolf profiles/extensions/themes/etc.
-- [ ] Move local from `/etc/nixos` to `~/nixos`
-- [ ] Add other hosts 👀
-- [ ] Hyprland? 👀👀👀
+1. [ ] Fix non-default profiles cause Firefox/Librewolf to crash (when selected with `-P`, but strangely not `-P <profile-name>`)
+2. [ ] Move local from `/etc/nixos` to `~/nixos`
+3. [ ] Add other hosts 👀
+4. [ ] Hyprland? 👀👀👀
 
 ## Goals ##
 
