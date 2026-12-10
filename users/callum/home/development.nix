@@ -11,6 +11,7 @@
 
       profiles.default = {
         extensions = with pkgs.vscode-extensions; [
+          astral-sh.ty
           github.vscode-pull-request-github
           jdinhlife.gruvbox
           jnoortheen.nix-ide
@@ -26,7 +27,9 @@
           "git.confirmSync" = false;
           "gitblame.ignoreWhitespace" = true;
           "gitblame.inlineMessageEnabled" = true;
+          "python.languageServer" = "None";
           "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
+          "ty.diagnosticMode" = "off";
           "workbench.colorTheme" = "Gruvbox Dark Hard";
         };
       };
