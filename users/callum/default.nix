@@ -13,7 +13,14 @@
     home.stateVersion = "26.05";
 
     imports = [
-      ./home.nix
+      ./appearance.nix
+      ./browser.nix
+      ./default-applications.nix
+      ./development.nix
+      ./keebs.nix
+      ./knowledge.nix
+      ./media.nix
+      ./rice.nix
     ];
   };
 }

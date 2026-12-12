@@ -38,6 +38,8 @@
     git = {
       enable = true;
 
+      # Yes, I realize this is already public knowledge;
+      # however, please do not email me unless absolutely necessary
       settings = {
         user = {
           name = "cbarkr";

@@ -1,24 +1,10 @@
 { pkgs, ... }:
 
 {
-  home = {
-    packages = with pkgs; [
-      # Notes
-      obsidian
-
-      # Media
-      obs-studio
-      vlc
-
-      # Keebs
-      vial
-    ];
-
-    sessionVariables = {
-      BROWSER = "librewolf";
-      EDITOR = "codium";
-      VISUAL = "codium";
-    };
+  home.sessionVariables = {
+    BROWSER = "librewolf";
+    EDITOR = "codium";
+    VISUAL = "codium";
   };
 
   xdg = {

@@ -22,8 +22,8 @@ let
     "privacy.clearOnShutdown_v2.cache" = true;
     "privacy.clearOnShutdown_v2.historyFormDataAndDownloads" = true;
 
-    # Opens windows and tabs in blank page
-    "browser.startup.homepage" = "about:blank"; # Blank homepage
+    # Open windows and tabs in a blank page
+    "browser.startup.homepage" = "about:blank";
     "browser.newtabpage.enabled" = false;
 
     # Use vertical tabs
@@ -49,7 +49,7 @@ let
     "network.dns.disablePrefetch" = true;
   };
 
-  # These are already set on Librewolf
+  # These are already set by default on Librewolf
   firefoxSettings = {
     # Disable experiments/studies/diagnostics
     "messaging-system.rsexperimentloader.enabled" = false;
@@ -80,6 +80,8 @@ let
     "extensions.pocket.enabled" = false;
   };
 
+  # Yes, I realize this establishes a relatively unique fingerprint;
+  # however, I want to be able to browse the internet comfortably
   sharedExtensions = with addons; [
     bitwarden
     decentraleyes
@@ -125,6 +127,7 @@ let
     };
   };
 
+  # Predictable storeID helps bridge the old and new firefox profile implementations
   sharedProfiles = {
     personal = {
       id = 0;

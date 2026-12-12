@@ -22,12 +22,12 @@
     enable = true;
 
     configFile = {
-      "konsolerc".source = ../config/konsole/konsolerc;
+      "konsolerc".source = ./config/konsole/konsolerc;
     };
 
     dataFile = {
-      "konsole/Gruvbox.profile".source = ../config/konsole/Gruvbox.profile;
-      "konsole/Gruvbox.colorscheme".source = ../config/konsole/Gruvbox.colorscheme;
+      "konsole/Gruvbox.profile".source = ./config/konsole/Gruvbox.profile;
+      "konsole/Gruvbox.colorscheme".source = ./config/konsole/Gruvbox.colorscheme;
     };
   };
 
