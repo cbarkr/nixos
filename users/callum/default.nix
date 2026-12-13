@@ -1,12 +1,16 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
+  # Explicitly enabled here so `shell = pkgs.zsh` doesn't complain
+  programs.zsh.enable = true;
+
   users.users.callum = {
     isNormalUser = true;
     extraGroups = [
       "networkmanager"
       "wheel"
     ];
+    shell = pkgs.zsh;
   };
 
   home-manager.users.callum = {
@@ -21,6 +25,7 @@
       ./knowledge.nix
       ./media.nix
       ./rice.nix
+      ./shell.nix
     ];
   };
 }
