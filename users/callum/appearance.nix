@@ -3,7 +3,6 @@
 {
   home = {
     packages = with pkgs; [
-      # Fonts
       nerd-fonts.fira-code
       nerd-fonts.jetbrains-mono
       noto-fonts

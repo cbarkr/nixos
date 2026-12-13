@@ -1,3 +1,0 @@
-# Callum
-
-This is me!
