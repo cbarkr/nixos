@@ -16,8 +16,10 @@
       syntaxHighlighting.enable = true;
 
       initContent = ''
-        bindkey '^[[1;5D' backward-word
-        bindkey '^[[1;5C' forward-word
+        bindkey '^[[1;5D' backward-word # Ctrl + Left
+        bindkey '^[[1;5C' forward-word  # Ctrl + Right
+        bindkey '^H' backward-kill-word # Ctrl + Backspace
+        bindkey '^[[3;5~' kill-word     # Ctrl + Delete
       '';
     };
 
