@@ -10,6 +10,7 @@
     ./locale
     ./net
     ./nix
+    ./sudo
     ./swap
     ./virt
   ];
