@@ -23,7 +23,14 @@
       '';
     };
 
-    starship.enable = true;
+    starship = {
+      enable = true;
+
+      settings = {
+        sudo.disabled = false;
+        time.disabled = false;
+      };
+    };
 
     fzf = {
       enable = true;
