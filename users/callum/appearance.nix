@@ -4,6 +4,7 @@
   home = {
     packages = with pkgs; [
       nerd-fonts.fira-code
+      nerd-fonts.iosevka-term
       nerd-fonts.jetbrains-mono
       noto-fonts
     ];
@@ -36,7 +37,7 @@
     enable = true;
 
     font = {
-      name = "Fira Code";
+      name = "IosevkaTerm Nerd Font";
       size = 12;
     };
 

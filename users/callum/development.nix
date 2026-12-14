@@ -19,13 +19,14 @@
         ];
 
         userSettings = {
-          "editor.fontFamily" = "'JetBrainsMono Nerd Font'";
+          "editor.fontFamily" = "'IosevkaTerm Nerd Font', monospace";
           "editor.fontSize" = 14;
+          "editor.fontLigatures" = true;
           "git.confirmSync" = false;
           "gitblame.ignoreWhitespace" = true;
           "gitblame.inlineMessageEnabled" = true;
           "python.languageServer" = "None";
-          "terminal.integrated.fontFamily" = "JetBrainsMono Nerd Font";
+          "terminal.integrated.fontFamily" = "'IosevkaTerm Nerd Font', monospace";
           "ty.diagnosticMode" = "off";
           "workbench.colorTheme" = "Gruvbox Dark Hard";
         };
