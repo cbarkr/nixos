@@ -6,7 +6,7 @@
     ../../modules/common
     ../../modules/nvidia
     ../../modules/wireless
-    ../../users
+    ../../users/callum
   ];
 
   networking.hostName = "brick";
