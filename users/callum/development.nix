@@ -10,6 +10,7 @@
         extensions = with pkgs.vscode-extensions; [
           astral-sh.ty
           github.vscode-pull-request-github
+          hashicorp.terraform
           jdinhlife.gruvbox
           jnoortheen.nix-ide
           ms-python.python
