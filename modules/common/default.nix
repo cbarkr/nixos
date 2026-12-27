@@ -6,6 +6,7 @@
     ./boot
     ./compat
     ./env
+    ./fs
     ./gui
     ./locale
     ./net
