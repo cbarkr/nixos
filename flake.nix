@@ -40,6 +40,18 @@
             { nixpkgs.overlays = [ nur.overlays.default ]; }
           ];
         };
+
+        thinkpad = nixpkgs.lib.nixosSystem {
+          inherit system;
+
+          modules = [
+            ./hosts/thinkpad
+
+            home-manager.nixosModules.home-manager
+
+            { nixpkgs.overlays = [ nur.overlays.default ]; }
+          ];
+        };
       };
     };
 }
