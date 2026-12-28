@@ -19,12 +19,12 @@
 
 ## Hosts ##
 
-1. **`brick`**: My *brick*-of-a-laptop, an ASUS ROG Strix G531GT
-2. **`thinkpad`**: My *thinkpad* T480
+1. **[`brick`](./hosts/brick)**: My *brick*-of-a-laptop, an ASUS ROG Strix G531GT
+2. **[`thinkpad`](./hosts/thinkpad)**: My *thinkpad* T480
 
 ## Users ##
 
-1. **`callum`**: Me!
+1. **[`callum`](./users/callum)**: Me!
 
 ## Installation
 
