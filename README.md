@@ -3,7 +3,7 @@
 ## Goals ##
 
 - Declarative, version-controlled, and repeatable deployments
-- Coherence between hosts
+- Cohesion between hosts
 - Learn something new!
 
 ## Layout ##
@@ -28,9 +28,13 @@
 
 ## Installation
 
-1. Create live USB from a [NixOS installer ISO](https://nixos.org/download/#nixos)
-2. Boot into the live USB
-3. Partition the disk:
+
+> [!WARNING]
+> Back up your important files (e.g. `/home`) first!
+
+1. Create a live USB from a [NixOS installer ISO](https://nixos.org/download/#nixos)
+2. Boot into the live USB from the target host
+3. Partition the target disk:
 
 ```shell
 # Define some helpful variables
@@ -89,9 +93,6 @@ $ sudo nixos-generate-config --root /mnt
 
 8. Configure the flake:
 
-> [!NOTE]
-> This assumes that `<hostname>` has not yet been configured (i.e. not `brick` or `thinkpad`)
-
 ```shell
 # Copy hardware configuration outside of NixOS root
 $ sudo cp /mnt/etc/nixos/hardware-configuration.nix /mnt/etc
@@ -129,7 +130,12 @@ EOF
 $ sudo mv /mnt/etc/hardware-configuration.nix /mnt/etc/nixos/hosts/<hostname>
 ```
 
-9. Add the host to the `nixosConfigurations` block in `flake.nix`:
+> [!NOTE]
+> Assuming that:
+> 1. `<username>` *has* already been configured (e.g. [`callum`](./users/callum/))
+> 2. `<hostname>` *has not* yet been configured (i.e. not [`brick`](./hosts/brick/) or [`thinkpad`](./hosts/thinkpad/))
+
+9. Add the host to the `nixosConfigurations` block in [`flake.nix`](./flake.nix):
 
 ```diff
 +        <hostname> = nixpkgs.lib.nixosSystem {
@@ -151,7 +157,7 @@ $ sudo mv /mnt/etc/hardware-configuration.nix /mnt/etc/nixos/hosts/<hostname>
 $ sudo nixos-install --no-root-passwd --flake /mnt/etc/nixos#<hostname>
 ```
 
-11. Change into the installed NixOS system to configure passwords:
+11. Enter the installed NixOS to configure passwords:
 
 ```shell
 # Change root
@@ -171,4 +177,10 @@ $ exit
 
 ```shell
 $ sudo reboot
+```
+
+## Upgrade
+
+```shell
+$ sudo nixos-rebuild switch
 ```
