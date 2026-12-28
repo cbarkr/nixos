@@ -104,7 +104,7 @@ $ sudo git clone https://github.com/cbarkr/nixos.git /mnt/etc/nixos
 
 # Configure host
 $ sudo mkdir -p /mnt/etc/nixos/hosts/<hostname>
-$ sudo cat <<EOF > /mnt/etc/nixos/hosts/<hostname>/defaultnix
+$ sudo cat <<EOF > /mnt/etc/nixos/hosts/<hostname>/default.nix
 { ... }:
 
 {
