@@ -39,8 +39,8 @@
 ```shell
 # Define some helpful variables
 $ DISK=/dev/nvme0n1 # /dev/sda for SATA drives
-$ ROOT_PART="${DISK}p1" # "${DISK}1" for SATA drives
-$ BOOT_PART="${DISK}p2" # "${DISK}2" for SATA drives
+$ BOOT_PART="${DISK}p1" # "${DISK}1" for SATA drives
+$ ROOT_PART="${DISK}p2" # "${DISK}2" for SATA drives
 
 # Create 1 GiB EFI System Partition
 $ sudo parted "$DISK" --script mklabel gpt
