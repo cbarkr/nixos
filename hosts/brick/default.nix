@@ -9,8 +9,6 @@
     ../../users/callum
   ];
 
-  networking.hostName = "brick";
-
   system.stateVersion = "26.05";
 
   home-manager = {

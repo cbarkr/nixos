@@ -8,8 +8,6 @@
     ../../users/callum
   ];
 
-  networking.hostName = "thinkpad";
-
   system.stateVersion = "26.05";
 
   home-manager = {

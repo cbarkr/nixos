@@ -24,34 +24,32 @@
     }:
     let
       system = "x86_64-linux";
+
+      hosts = [
+        "brick"
+        "thinkpad"
+      ];
     in
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      nixosConfigurations = {
-        brick = nixpkgs.lib.nixosSystem {
+      nixosConfigurations = nixpkgs.lib.genAttrs hosts (
+        name:
+
+        nixpkgs.lib.nixosSystem {
           inherit system;
 
           modules = [
-            ./hosts/brick
+            ./hosts/${name}
 
             home-manager.nixosModules.home-manager
 
-            { nixpkgs.overlays = [ nur.overlays.default ]; }
+            {
+              networking.hostName = name;
+              nixpkgs.overlays = [ nur.overlays.default ];
+            }
           ];
-        };
-
-        thinkpad = nixpkgs.lib.nixosSystem {
-          inherit system;
-
-          modules = [
-            ./hosts/thinkpad
-
-            home-manager.nixosModules.home-manager
-
-            { nixpkgs.overlays = [ nur.overlays.default ]; }
-          ];
-        };
-      };
+        }
+      );
     };
 }
